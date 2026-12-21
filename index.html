@@ -24,20 +24,23 @@ img{width:min(70vw,100vh,470px);max-height:40vh;object-fit:contain;animation:flo
 <body>
 <main><canvas id="game" tabindex="0" aria-label="OllieTap"></canvas></main>
 <div id="cover"><img src="OllieTap-logo.png" alt="OllieTap"><div class="track"><div id="bar"></div></div><p id="status" role="status">Preparando la pista…</p></div>
-<script src="Build/OllieTap-WebGL-1.20.loader.js"></script>
+<script src="Build/OllieTap-WebGL-1.21.loader.js"></script>
 <script>
 const game=document.getElementById("game"),cover=document.getElementById("cover");
 const message=document.getElementById("status"),bar=document.getElementById("bar");
 game.addEventListener("contextmenu",event=>event.preventDefault());
+// Native mobile text, with a frame budget for tablets and HiDPI desktops.
+const displayScale = Math.min(window.devicePixelRatio || 1, 3.5,
+  Math.max(1, Math.sqrt(4200000 / Math.max(1, innerWidth * innerHeight))));
 function failed(){message.textContent="No se pudo cargar OllieTap. Recarga la página para volver a intentarlo."}
 if(typeof createUnityInstance!=="function") failed();
 else createUnityInstance(game,{
- dataUrl:"Build/OllieTap-WebGL-1.20.data.unityweb",
- frameworkUrl:"Build/OllieTap-WebGL-1.20.framework.js.unityweb",
- codeUrl:"Build/OllieTap-WebGL-1.20.wasm.unityweb",
+ dataUrl:"Build/OllieTap-WebGL-1.21.data.unityweb",
+ frameworkUrl:"Build/OllieTap-WebGL-1.21.framework.js.unityweb",
+ codeUrl:"Build/OllieTap-WebGL-1.21.wasm.unityweb",
  streamingAssetsUrl:"StreamingAssets",
- companyName:"frMoisesfr",productName:"OllieTap",productVersion:"1.20",
- devicePixelRatio:Math.min(window.devicePixelRatio || 1,2),matchWebGLToCanvasSize:true,
+ companyName:"frMoisesfr",productName:"OllieTap",productVersion:"1.21",
+ devicePixelRatio:displayScale,matchWebGLToCanvasSize:true,
  autoSyncPersistentDataPath:true
 },progress=>{
  bar.style.transform="scaleX("+progress+")";
